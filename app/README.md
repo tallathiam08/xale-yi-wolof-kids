@@ -28,7 +28,8 @@ Une seule base de code pour **iPhone, Android et le web** (Expo / React Native, 
 ## Les voix
 
 - Vraie voix enregistrée : déposer `assets/audio/<id>.mp3` (l'id est le 1er champ de chaque phrase, ex. `sal_03`), puis `python tools/generate_voices.py --index-only`.
-- Voix Adia automatique : sur GitHub, onglet **Actions → « Appli Xale Yi – Générer les voix wolof » → Run workflow**. Les fichiers sont ajoutés au projet tout seuls. Une vraie voix déjà présente n'est jamais écrasée.
+- Voix automatiques : la tâche GitHub « Appli Xale Yi – Générer les voix wolof » utilise ElevenLabs (voix « Alimata », comme les dessins animés) et se lance toute seule quand `wolof.json` change. Les 130 voix ont été générées le 11/12. Une vraie voix déjà présente n'est jamais écrasée ; pour refaire une voix, supprimer son fichier et relancer la tâche.
+- Prononciation à corriger : ajouter un champ `"tts"` à la phrase dans `wolof.json` (texte lu à voix haute, sans changer ce qui s'affiche).
 
 ## Comptes et abonnement : à brancher une seule fois
 
