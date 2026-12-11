@@ -2,9 +2,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { FREE_LESSONS, PREMIUM_LOCK } from '../config';
 import { DICTIONARY, dirStyle, lessonText, LESSONS, meaning } from '../content';
 import { useStore } from '../store';
+import { formatLeft, useSub } from '../subscription';
 import { alpha, C, F, glow, R } from '../theme';
 import { Ornament, Speaker, Stars } from '../ui';
 
@@ -18,6 +18,7 @@ export default function Home({
   onNoVoice: () => void;
 }) {
   const { s, lang, streak, done } = useStore();
+  const sub = useSub();
   const ins = useSafeAreaInsets();
 
   // Mot du jour : change chaque jour
@@ -41,6 +42,15 @@ export default function Home({
         </View>
         <Text style={styles.hello}>{s.hello}</Text>
         <Text style={[styles.sub, dirStyle(lang)]}>{s.homeSub}</Text>
+        {sub.status === 'trial' && (
+          <Pressable onPress={openPremium} style={({ pressed }) => [styles.trial, pressed && { opacity: 0.8 }]}>
+            <Ionicons name="hourglass-outline" size={16} color={C.gold} />
+            <Text style={styles.trialText} numberOfLines={1}>
+              {s.trialBadge} · {s.trialLeft} <Text style={styles.trialTime}>{formatLeft(sub.trialLeft, s.dayShort, s.hourShort)}</Text>
+            </Text>
+            <Text style={styles.trialCta}>{s.subscribe} →</Text>
+          </Pressable>
+        )}
       </View>
 
       {/* Mot du jour */}
@@ -58,13 +68,12 @@ export default function Home({
 
       <View style={{ paddingHorizontal: 20 }}>
         {LESSONS.map((lesson, i) => {
-          const locked = PREMIUM_LOCK && i >= FREE_LESSONS;
           const stars = done[lesson.id] ?? 0;
           const t = lessonText(lang, lesson.id);
           return (
             <Pressable
               key={lesson.id}
-              onPress={() => (locked ? openPremium() : openLesson(lesson.id))}
+              onPress={() => openLesson(lesson.id)}
               accessibilityRole="button"
               accessibilityLabel={t.title}
               style={({ pressed }) => [styles.card, { transform: [{ scale: pressed ? 0.985 : 1 }] }]}
@@ -86,11 +95,7 @@ export default function Home({
                   </View>
                 )}
               </View>
-              {locked ? (
-                <Ionicons name="lock-closed" size={16} color={C.gold} />
-              ) : (
-                <Ionicons name="chevron-forward" size={20} color={C.faint} />
-              )}
+              <Ionicons name="chevron-forward" size={20} color={C.faint} />
             </Pressable>
           );
         })}
@@ -117,6 +122,21 @@ const styles = StyleSheet.create({
   dot: { width: 3, height: 3, borderRadius: 2, backgroundColor: C.faint },
   hello: { fontFamily: F.display, fontSize: 36, color: C.ink, marginTop: 22 },
   sub: { fontFamily: F.body, fontSize: 16, color: C.inkSoft, marginTop: 4 },
+  trial: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: R.md,
+    borderWidth: 1,
+    borderColor: alpha(C.gold, 0.35),
+    backgroundColor: C.goldSoft,
+  },
+  trialText: { flex: 1, fontFamily: F.bodyBold, fontSize: 13, color: C.inkSoft },
+  trialTime: { fontFamily: F.bodyBlack, color: C.ink },
+  trialCta: { fontFamily: F.bodyBlack, fontSize: 13, color: C.gold },
   wotd: {
     margin: 20,
     borderRadius: R.lg,

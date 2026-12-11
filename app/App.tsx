@@ -16,6 +16,9 @@ import Me from './src/screens/Me';
 import Premium from './src/screens/Premium';
 import Translate from './src/screens/Translate';
 import Welcome from './src/screens/Welcome';
+import AuthScreen from './src/screens/AuthScreen';
+import { AuthProvider, useAuth } from './src/auth';
+import { SubscriptionProvider, useSub } from './src/subscription';
 import { StoreProvider, useStore } from './src/store';
 import { C, F, glow, R } from './src/theme';
 import { useToast } from './src/ui';
@@ -31,6 +34,8 @@ const TABS: { key: Tab; icon: keyof typeof Ionicons.glyphMap; iconOn: keyof type
 
 function Shell() {
   const { ready, lang, s } = useStore();
+  const auth = useAuth();
+  const sub = useSub();
   const [tab, setTab] = useState<Tab>('learn');
   const [lesson, setLesson] = useState<string | null>(null);
   const [premium, setPremium] = useState(false);
@@ -38,7 +43,7 @@ function Shell() {
   const ins = useSafeAreaInsets();
   const noVoice = () => toast.show(s.noVoice);
 
-  if (!ready) {
+  if (!ready || !auth.ready) {
     return (
       <View style={[styles.fill, { alignItems: 'center', justifyContent: 'center', backgroundColor: C.bg }]}>
         <ActivityIndicator color={C.gold} />
@@ -46,6 +51,9 @@ function Shell() {
     );
   }
   if (!lang) return <Welcome />;
+  if (!auth.user) return <AuthScreen />;
+  // Essai de 2 jours terminé et pas d'abonnement : l'écran de paiement bloque l'appli
+  if (sub.status === 'expired') return <Premium />;
   if (premium) return <Premium close={() => setPremium(false)} />;
   if (lesson)
     return (
@@ -98,14 +106,18 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      <AuthProvider>
       <StoreProvider>
+      <SubscriptionProvider>
         <View style={styles.page}>
           <View style={styles.phone}>
             {loaded ? <Shell /> : <View style={[styles.fill, { backgroundColor: C.bg }]} />}
           </View>
         </View>
         <StatusBar style="light" />
+      </SubscriptionProvider>
       </StoreProvider>
+      </AuthProvider>
     </SafeAreaProvider>
   );
 }

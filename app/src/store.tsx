@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useAuth } from './auth';
 import { Lang, loc, Strings } from './content';
+import { supabase } from './supabase';
 
 type Saved = {
   lang: Lang | null;
@@ -19,7 +21,7 @@ const KEY = 'xaleyi:v1';
 type Store = Saved & {
   ready: boolean;
   s: Strings;
-  setLang: (l: Lang) => void;
+  setLang: (l: Lang | null) => void;
   toggleFav: (id: string) => void;
   isFav: (id: string) => boolean;
   finishLesson: (id: string, stars: number) => void;
@@ -58,7 +60,51 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     AsyncStorage.setItem(KEY, JSON.stringify(data)).catch(() => {});
   }, [data, ready]);
 
-  const setLang = useCallback((lang: Lang) => setData((d) => ({ ...d, lang })), []);
+  // ——— Sauvegarde dans le compte (Supabase, table user_state) ———
+  const { user } = useAuth();
+  const [synced, setSynced] = useState<string | null>(null);
+
+  // À la connexion : on récupère la progression enregistrée dans le compte
+  useEffect(() => {
+    if (!supabase || !user || !ready) return;
+    let off = false;
+    supabase
+      .from('user_state')
+      .select('data')
+      .eq('user_id', user.id)
+      .maybeSingle()
+      .then(({ data: row }) => {
+        if (off) return;
+        const remote = row?.data as Partial<Saved> | undefined;
+        if (remote) {
+          setData((d) => ({
+            ...d,
+            favorites: Array.from(new Set([...(remote.favorites ?? []), ...d.favorites])),
+            done: { ...(remote.done ?? {}), ...d.done },
+            requests: Array.from(new Set([...(remote.requests ?? []), ...d.requests])).slice(0, 200),
+            streak: Math.max(remote.streak ?? 0, d.streak),
+          }));
+        }
+        setSynced(user.id);
+      });
+    return () => {
+      off = true;
+    };
+  }, [user, ready]);
+
+  // À chaque changement : on enregistre (regroupé toutes les 2 secondes)
+  useEffect(() => {
+    if (!supabase || !user || synced !== user.id) return;
+    const t = setTimeout(() => {
+      supabase!
+        .from('user_state')
+        .upsert({ user_id: user.id, data, updated_at: new Date().toISOString() })
+        .then(() => {});
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [data, user, synced]);
+
+  const setLang = useCallback((lang: Lang | null) => setData((d) => ({ ...d, lang })), []);
   const toggleFav = useCallback(
     (id: string) =>
       setData((d) => ({

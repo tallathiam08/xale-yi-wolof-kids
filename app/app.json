@@ -4,7 +4,7 @@
     "slug": "xale-yi",
     "scheme": "xaleyi",
     "description": "Apprends le wolof dans ta langue : leçons, vraies voix et traducteur.",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -19,8 +19,13 @@
       "bundleIdentifier": "africa.shaf.xaleyi",
       "buildNumber": "1",
       "supportsTablet": true,
-      "config": { "usesNonExemptEncryption": false },
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "africa.shaf.xaleyi",
@@ -41,6 +46,10 @@
       "backgroundColor": "#0E0D0B",
       "lang": "fr"
     },
-    "plugins": ["expo-audio", "expo-font"]
+    "plugins": [
+      "expo-audio",
+      "expo-font",
+      "expo-web-browser"
+    ]
   }
 }
