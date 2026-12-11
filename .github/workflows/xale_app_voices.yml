@@ -1,8 +1,9 @@
 name: Appli Xale Yi – Générer les voix wolof
 
-# Lance-la à la main (onglet Actions → « Run workflow »).
-# Génère avec Adia la voix de chaque phrase de l'appli qui n'en a pas encore,
-# puis enregistre les fichiers dans app/assets/audio/ et met à jour l'index.
+# Génère la voix de chaque phrase de l'appli qui n'en a pas encore
+# (ElevenLabs, mêmes voix que les dessins animés), puis enregistre les
+# fichiers dans app/assets/audio/ et met à jour l'index de l'appli.
+# Se lance tout seul quand on ajoute des phrases (wolof.json), ou à la main.
 
 on:
   workflow_dispatch:
@@ -11,14 +12,28 @@ on:
         description: 'Nombre maximum de phrases (0 = toutes)'
         required: false
         default: '0'
+      voice:
+        description: 'Voix ElevenLabs (nom dans « Mes voix »)'
+        required: false
+        default: 'Alimata'
+  push:
+    branches: [appli-xale-yi, main]
+    paths:
+      - 'app/src/content/wolof.json'
+      - '.github/workflows/xale_app_voices.yml'
+      - 'app/tools/generate_voices.py'
 
 permissions:
   contents: write
 
+concurrency:
+  group: xale-app-voices-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
 
     steps:
       - name: Récupérer le projet
@@ -28,19 +43,18 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-          cache: 'pip'
 
-      - name: Installer ffmpeg, PyTorch et Adia
+      - name: Installer ffmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python -m pip install --upgrade pip
-          pip install torch
-          pip install git+https://github.com/huggingface/parler-tts.git
-          pip install transformers soundfile accelerate sentencepiece
+          pip install requests
 
       - name: Générer les voix
         working-directory: app
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVEN_VOICE: ${{ github.event.inputs.voice || 'Alimata' }}
         run: |
           python tools/generate_voices.py --limit "${{ github.event.inputs.limit || 0 }}"
 
@@ -56,5 +70,7 @@ jobs:
           git config user.name "xale-yi-bot"
           git config user.email "xale-yi-bot@users.noreply.github.com"
           git add app/assets/audio app/src/audio/voices.ts
-          git diff --cached --quiet || git commit -m "Appli : voix wolof générées par Adia"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Appli : voix wolof générées"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

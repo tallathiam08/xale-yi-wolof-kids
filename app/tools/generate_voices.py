@@ -2,7 +2,12 @@
 
 1. Lit toutes les phrases (src/content/wolof.json).
 2. Pour chaque phrase qui n'a pas encore de fichier dans assets/audio/,
-   génère la voix avec le modèle Adia (AYI-TEKK/Adia_TTS), en .mp3.
+   génère la voix en .mp3 :
+   - avec ElevenLabs si ELEVENLABS_API_KEY est défini (mêmes voix que les
+     dessins animés Xale Yi, voix « Alimata » par défaut, ELEVEN_VOICE pour changer) ;
+   - sinon avec le modèle libre Adia (AYI-TEKK/Adia_TTS).
+   Une phrase peut avoir un champ "tts" dans wolof.json : c'est ce texte-là
+   qui est lu (pour corriger une prononciation), sans changer ce qui s'affiche.
 3. Réécrit src/audio/voices.ts pour que l'appli trouve les fichiers.
 
 Une vraie voix enregistrée gagne toujours : dépose simplement
@@ -15,8 +20,10 @@ Usage (depuis le dossier app/) :
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,9 +40,72 @@ DESCRIPTION = (
 
 
 def read_phrases():
-    """[(id, wolof)] dans l'ordre des fichiers."""
+    """[(id, texte à lire)] dans l'ordre du fichier."""
     data = json.loads(WOLOF.read_text(encoding="utf-8"))
-    return [(p["id"], p["wo"]) for p in data["phrases"]]
+    return [(p["id"], p.get("tts") or p["wo"]) for p in data["phrases"]]
+
+
+def finish(src, pid):
+    """Coupe les silences, égalise le volume, mp3 mono léger."""
+    mp3 = AUDIO / f"{pid}.mp3"
+    if shutil.which("ffmpeg") is None:
+        shutil.move(str(src), mp3)
+        return
+    tmp = AUDIO / f"{pid}.tmp.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src),
+         "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                "apad=pad_dur=0.15,loudnorm=I=-16:TP=-1.5",
+         "-ac", "1", "-ar", "44100", "-b:a", "64k", str(tmp)],
+        check=True,
+    )
+    Path(src).unlink(missing_ok=True)
+    tmp.rename(mp3)
+
+
+def generate_elevenlabs(todo):
+    import requests
+
+    api = "https://api.elevenlabs.io/v1"
+    h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
+    name = os.environ.get("ELEVEN_VOICE", "Alimata")
+    r = requests.get(api + "/voices", headers=h, params={"page_size": 100}, timeout=60)
+    r.raise_for_status()
+    match = [v for v in r.json()["voices"] if v["name"].lower().startswith(name.lower())]
+    if not match:
+        raise SystemExit(f"voix « {name} » introuvable dans « Mes voix » ElevenLabs")
+    voice = match[0]["voice_id"]
+    models = [os.environ["ELEVEN_MODEL"]] if os.environ.get("ELEVEN_MODEL") else ["eleven_v3", "eleven_multilingual_v2"]
+    model = None
+    print(f"🎙️ ElevenLabs — voix {name} — {len(todo)} phrases")
+    for i, (pid, text) in enumerate(todo, 1):
+        raw = AUDIO / f"{pid}.raw.mp3"
+        for m in ([model] if model else models):
+            ok = False
+            for k in range(4):
+                res = requests.post(
+                    f"{api}/text-to-speech/{voice}?output_format=mp3_44100_128",
+                    headers={**h, "Content-Type": "application/json"},
+                    json={"text": text, "model_id": m,
+                          "voice_settings": {"stability": 0.6, "similarity_boost": 0.8}},
+                    timeout=120,
+                )
+                if res.status_code == 200:
+                    raw.write_bytes(res.content)
+                    ok = True
+                    break
+                print("ElevenLabs", m, res.status_code, res.text[:200])
+                if res.status_code in (400, 401, 403, 404, 422):
+                    break  # ce modèle n'est pas permis : on essaie le suivant
+                time.sleep(5 * (k + 1))
+            if ok:
+                model = m
+                break
+        if not raw.exists():
+            raise SystemExit(f"échec ElevenLabs pour {pid}")
+        finish(raw, pid)
+        print(f"🗣️ {i}/{len(todo)} {pid} — {text}")
 
 
 def existing(pid):
@@ -64,24 +134,25 @@ def write_index(phrases):
 
 
 def generate(phrases, limit):
-    import soundfile as sf
-    import torch
-    from parler_tts import ParlerTTSForConditionalGeneration
-    from transformers import AutoTokenizer
-
     todo = [(pid, wo) for pid, wo in phrases if not existing(pid)]
     if limit:
         todo = todo[:limit]
     if not todo:
         print("✅ Toutes les phrases ont déjà une voix")
         return
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return generate_elevenlabs(todo)
+
+    import soundfile as sf
+    import torch
+    from parler_tts import ParlerTTSForConditionalGeneration
+    from transformers import AutoTokenizer
 
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     print(f"🖥️ {device} — {len(todo)} phrases à générer")
     model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).to(device)
     tok = AutoTokenizer.from_pretrained(MODEL)
     desc_ids = tok(DESCRIPTION, return_tensors="pt").input_ids.to(device)
-    has_ffmpeg = shutil.which("ffmpeg") is not None
 
     for i, (pid, wo) in enumerate(todo, 1):
         # Le point final aide le modèle à bien terminer la phrase
@@ -92,17 +163,7 @@ def generate(phrases, limit):
             audio = model.generate(input_ids=desc_ids, prompt_input_ids=prompt)
         wav = AUDIO / f"{pid}.wav"
         sf.write(wav, audio.cpu().numpy().squeeze(), model.config.sampling_rate)
-        if has_ffmpeg:
-            mp3 = AUDIO / f"{pid}.mp3"
-            subprocess.run(
-                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
-                 # coupe les silences au début et à la fin, volume homogène
-                 "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm",
-                 "-ac", "1", "-b:a", "64k", str(mp3)],
-                check=True,
-            )
-            wav.unlink()
+        finish(wav, pid)
         print(f"🗣️ {i}/{len(todo)} {pid} — {wo}")
 
 
