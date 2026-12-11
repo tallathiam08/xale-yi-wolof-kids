@@ -1,6 +1,6 @@
 """Voix wolof de l'appli Xale Yi.
 
-1. Lit toutes les phrases (src/content/lessons.ts et words.ts).
+1. Lit toutes les phrases (src/content/wolof.json).
 2. Pour chaque phrase qui n'a pas encore de fichier dans assets/audio/,
    génère la voix avec le modèle Adia (AYI-TEKK/Adia_TTS), en .mp3.
 3. Réécrit src/audio/voices.ts pour que l'appli trouve les fichiers.
@@ -14,7 +14,7 @@ Usage (depuis le dossier app/) :
   python tools/generate_voices.py --limit 10    # tester sur 10 phrases
 """
 import argparse
-import re
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO = ROOT / "assets" / "audio"
 INDEX = ROOT / "src" / "audio" / "voices.ts"
-SOURCES = [ROOT / "src/content/lessons.ts", ROOT / "src/content/words.ts"]
+WOLOF = ROOT / "src/content/wolof.json"
 EXTS = (".mp3", ".m4a", ".wav")
 
 MODEL = "AYI-TEKK/Adia_TTS"
@@ -34,11 +34,8 @@ DESCRIPTION = (
 
 def read_phrases():
     """[(id, wolof)] dans l'ordre des fichiers."""
-    out = []
-    pat = re.compile(r"\b[pw]\(\s*'([a-z0-9_]+)'\s*,\s*'([^']+)'")
-    for f in SOURCES:
-        out += pat.findall(f.read_text(encoding="utf-8"))
-    return out
+    data = json.loads(WOLOF.read_text(encoding="utf-8"))
+    return [(p["id"], p["wo"]) for p in data["phrases"]]
 
 
 def existing(pid):

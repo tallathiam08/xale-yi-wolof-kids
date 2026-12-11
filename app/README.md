@@ -4,23 +4,24 @@ Une seule base de code pour **iPhone, Android et le web** (Expo / React Native, 
 
 ## Ce qu'il y a dedans
 
-- Choix de la langue : français, anglais, italien, espagnol.
+- 21 langues : français, anglais, italien, espagnol, portugais, allemand, néerlandais, arabe, pulaar, haoussa, swahili, turc, russe, polonais, roumain, suédois, grec, chinois, japonais, coréen, hindi.
+- Design sombre et élégant (noir chaud, ivoire et or, fins motifs wax), polices Fraunces + Manrope.
 - 8 leçons par situation (saluer, se présenter, famille, à table, marché, phrases utiles, chiffres, fêtes), 80 phrases, une phrase à la fois puis un quiz.
-- Traducteur : on tape dans sa langue (ou en wolof) → le wolof, avec la voix. 130 mots et phrases. Si rien n'est trouvé, l'utilisateur peut demander la traduction.
+- Traducteur : on tape dans **n'importe laquelle des 21 langues** (ou en wolof) → le wolof, avec la voix. 130 mots et phrases. Si rien n'est trouvé, l'utilisateur peut demander la traduction.
 - Favoris, série de jours, mot du jour, écran Premium (prix affichés, paiement pas encore branché).
 
 ## Où changer quoi
 
 | Quoi | Fichier |
 |---|---|
-| Leçons et phrases | `src/content/lessons.ts` |
-| Mots du dictionnaire en plus | `src/content/words.ts` |
-| Textes de l'interface (4 langues) | `src/i18n.ts` |
+| Leçons, phrases et mots en wolof | `src/content/wolof.json` |
+| Une langue (interface + traductions) | `src/content/locales/<code>.json` |
+| Ajouter une langue | copier `en.json`, traduire, l'ajouter dans `src/content/index.ts` |
 | Couleurs et polices | `src/theme.ts` |
 | Premium (verrouillage, prix) | `src/config.ts` |
 | Icône | `tools/make_icons.py` → `assets/` |
 
-⚠️ **Tout le wolof doit être relu par un locuteur natif avant la sortie.**
+⚠️ **Tout le wolof doit être relu par un locuteur natif avant la sortie.** Les traductions ont été faites par IA : le pulaar, le haoussa et le swahili sont à faire relire en priorité.
 
 ## Les voix
 

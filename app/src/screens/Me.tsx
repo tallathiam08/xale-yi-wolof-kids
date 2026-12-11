@@ -2,65 +2,91 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LANGS } from '../i18n';
+import { dirStyle, LOCALES } from '../content';
 import { useStore } from '../store';
-import { C, F, R, shadow } from '../theme';
-import { WaxBand } from '../ui';
+import { alpha, C, F, R } from '../theme';
+import { Ornament } from '../ui';
 
 export default function Me({ openPremium }: { openPremium: () => void }) {
   const { s, lang, setLang, reset } = useStore();
   const ins = useSafeAreaInsets();
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 20, paddingTop: ins.top + 18, paddingBottom: 120 }}>
-      <Text style={styles.title}>{s.meTitle}</Text>
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 20, paddingTop: ins.top + 20, paddingBottom: 120 }}>
+      <Text style={[styles.title, dirStyle(lang)]}>{s.meTitle}</Text>
 
-      <Pressable onPress={openPremium} style={({ pressed }) => [styles.premium, shadow, { transform: [{ scale: pressed ? 0.985 : 1 }] }]}>
-        <WaxBand height={10} />
+      <Pressable onPress={openPremium} style={({ pressed }) => [styles.premium, { transform: [{ scale: pressed ? 0.985 : 1 }] }]}>
         <View style={{ padding: 20, flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.premiumTitle}>✨ {s.premium}</Text>
-            <Text style={styles.premiumText}>{s.premiumText}</Text>
+            <Text style={styles.premiumTitle}>✦ {s.premium}</Text>
+            <Text style={[styles.premiumText, dirStyle(lang)]}>{s.premiumText}</Text>
           </View>
-          <Ionicons name="chevron-forward" size={24} color={C.saffron} />
+          <Ionicons name="chevron-forward" size={22} color={C.gold} />
         </View>
+        <Ornament opacity={0.45} />
       </Pressable>
 
-      <Text style={styles.section}>{s.language}</Text>
-      <View style={[styles.box, shadow]}>
-        {LANGS.map((l, i) => (
-          <Pressable key={l.code} onPress={() => setLang(l.code)} style={[styles.langRow, i > 0 && { borderTopWidth: 1, borderTopColor: C.line }]}>
-            <Text style={{ fontSize: 24 }}>{l.flag}</Text>
-            <Text style={styles.langName}>{l.name}</Text>
-            {lang === l.code && <Ionicons name="checkmark-circle" size={24} color={C.baobab} />}
-          </Pressable>
-        ))}
+      <Text style={[styles.section, dirStyle(lang)]}>
+        {s.language} · {LOCALES.length}
+      </Text>
+      <View style={styles.grid}>
+        {LOCALES.map((l) => {
+          const on = lang === l.code;
+          return (
+            <Pressable
+              key={l.code}
+              onPress={() => setLang(l.code)}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={l.name}
+              style={[styles.lang, on && styles.langOn]}
+            >
+              <Text style={{ fontSize: 20 }}>{l.flag}</Text>
+              <Text style={[styles.langName, on && { color: C.gold }]} numberOfLines={1}>
+                {l.name}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
 
       <View style={styles.about}>
-        <Text style={styles.aboutText}>🇸🇳  {s.about}</Text>
+        <Text style={[styles.aboutText, dirStyle(lang)]}>🇸🇳  {s.about}</Text>
       </View>
 
       <Pressable onPress={reset} style={styles.reset}>
-        <Ionicons name="refresh" size={18} color={C.inkSoft} />
+        <Ionicons name="refresh" size={16} color={C.faint} />
         <Text style={styles.resetText}>{s.reset}</Text>
       </Pressable>
-      <Text style={styles.version}>Xale Yi · 1.0.0</Text>
+      <Text style={styles.version}>Xale Yi · 1.1.0</Text>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   title: { fontFamily: F.display, fontSize: 32, color: C.ink, marginBottom: 18 },
-  premium: { backgroundColor: C.night, borderRadius: R.lg, overflow: 'hidden', marginBottom: 26 },
-  premiumTitle: { fontFamily: F.display, fontSize: 22, color: '#fff' },
-  premiumText: { fontFamily: F.body, fontSize: 15, color: '#C9CCE0', marginTop: 4, lineHeight: 21 },
-  section: { fontFamily: F.bodyBlack, fontSize: 12, letterSpacing: 2, color: C.inkSoft, textTransform: 'uppercase', marginBottom: 10 },
-  box: { backgroundColor: '#fff', borderRadius: R.lg, overflow: 'hidden' },
-  langRow: { flexDirection: 'row', alignItems: 'center', padding: 16, gap: 14 },
-  langName: { flex: 1, fontFamily: F.bodyBold, fontSize: 17, color: C.ink },
-  about: { backgroundColor: C.baobabSoft, borderRadius: R.md, padding: 16, marginTop: 22 },
-  aboutText: { fontFamily: F.bodyBold, fontSize: 15, color: C.baobab, lineHeight: 22 },
+  premium: { backgroundColor: C.raised, borderRadius: R.lg, borderWidth: 1, borderColor: alpha(C.gold, 0.4), overflow: 'hidden', marginBottom: 28 },
+  premiumTitle: { fontFamily: F.display, fontSize: 22, color: C.gold },
+  premiumText: { fontFamily: F.body, fontSize: 14, color: C.inkSoft, marginTop: 6, lineHeight: 20 },
+  section: { fontFamily: F.bodyBlack, fontSize: 11, letterSpacing: 2.5, color: C.gold, textTransform: 'uppercase', marginBottom: 12 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  lang: {
+    width: '48%',
+    flexGrow: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 11,
+    paddingHorizontal: 12,
+    borderRadius: R.sm,
+    borderWidth: 1,
+    borderColor: C.line,
+    backgroundColor: C.card,
+  },
+  langOn: { borderColor: C.gold, backgroundColor: C.goldSoft },
+  langName: { flex: 1, fontFamily: F.bodyBold, fontSize: 14, color: C.ink },
+  about: { borderLeftWidth: 2, borderLeftColor: C.gold, paddingVertical: 6, paddingLeft: 14, marginTop: 26 },
+  aboutText: { fontFamily: F.body, fontSize: 14, color: C.inkSoft, lineHeight: 21 },
   reset: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 26, padding: 12 },
-  resetText: { fontFamily: F.bodyBold, color: C.inkSoft, fontSize: 15 },
-  version: { fontFamily: F.body, color: '#A4A9BC', textAlign: 'center', marginTop: 4, fontSize: 13 },
+  resetText: { fontFamily: F.bodyBold, color: C.faint, fontSize: 14 },
+  version: { fontFamily: F.body, color: C.faint, textAlign: 'center', marginTop: 2, fontSize: 12 },
 });

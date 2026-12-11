@@ -1,0 +1,662 @@
+{
+  "lessons": [
+    {
+      "id": "salutations",
+      "emoji": "👋",
+      "color": "#D8B46A",
+      "phrases": [
+        "sal_01",
+        "sal_02",
+        "sal_03",
+        "sal_04",
+        "sal_05",
+        "sal_06",
+        "sal_07",
+        "sal_08",
+        "sal_09",
+        "sal_10",
+        "sal_11"
+      ]
+    },
+    {
+      "id": "presenter",
+      "emoji": "🙋🏾",
+      "color": "#CF7A52",
+      "phrases": [
+        "pre_01",
+        "pre_02",
+        "pre_03",
+        "pre_04",
+        "pre_05",
+        "pre_06",
+        "pre_07",
+        "pre_08",
+        "pre_09",
+        "pre_10"
+      ]
+    },
+    {
+      "id": "famille",
+      "emoji": "🏡",
+      "color": "#7DB894",
+      "phrases": [
+        "fam_01",
+        "fam_02",
+        "fam_03",
+        "fam_04",
+        "fam_05",
+        "fam_06",
+        "fam_07",
+        "fam_08",
+        "fam_09",
+        "fam_10",
+        "fam_11"
+      ]
+    },
+    {
+      "id": "table",
+      "emoji": "🍲",
+      "color": "#D98B6A",
+      "phrases": [
+        "tab_01",
+        "tab_02",
+        "tab_03",
+        "tab_04",
+        "tab_05",
+        "tab_06",
+        "tab_07",
+        "tab_08",
+        "tab_09",
+        "tab_10"
+      ]
+    },
+    {
+      "id": "marche",
+      "emoji": "🧺",
+      "color": "#B58BD1",
+      "phrases": [
+        "mar_01",
+        "mar_02",
+        "mar_03",
+        "mar_04",
+        "mar_05",
+        "mar_06",
+        "mar_07",
+        "mar_08",
+        "mar_09",
+        "mar_10"
+      ]
+    },
+    {
+      "id": "utile",
+      "emoji": "💬",
+      "color": "#6FA8C7",
+      "phrases": [
+        "uti_01",
+        "uti_02",
+        "uti_03",
+        "uti_04",
+        "uti_05",
+        "uti_06",
+        "uti_07",
+        "uti_08",
+        "uti_09",
+        "uti_10"
+      ]
+    },
+    {
+      "id": "chiffres",
+      "emoji": "🔢",
+      "color": "#E0C27A",
+      "phrases": [
+        "chi_01",
+        "chi_02",
+        "chi_03",
+        "chi_04",
+        "chi_05",
+        "chi_06",
+        "chi_07",
+        "chi_08",
+        "chi_09",
+        "chi_10"
+      ]
+    },
+    {
+      "id": "fetes",
+      "emoji": "🌙",
+      "color": "#8C9BE0",
+      "phrases": [
+        "fet_01",
+        "fet_02",
+        "fet_03",
+        "fet_04",
+        "fet_05",
+        "fet_06",
+        "fet_07",
+        "fet_08"
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "sal_01",
+      "wo": "Salaam aleekum"
+    },
+    {
+      "id": "sal_02",
+      "wo": "Maalekum salaam"
+    },
+    {
+      "id": "sal_03",
+      "wo": "Na nga def?"
+    },
+    {
+      "id": "sal_04",
+      "wo": "Maa ngi fi rekk"
+    },
+    {
+      "id": "sal_05",
+      "wo": "Jàmm nga am?"
+    },
+    {
+      "id": "sal_06",
+      "wo": "Jàmm rekk"
+    },
+    {
+      "id": "sal_07",
+      "wo": "Naka waa kër ga?"
+    },
+    {
+      "id": "sal_08",
+      "wo": "Ñu ngi fa"
+    },
+    {
+      "id": "sal_09",
+      "wo": "Jërëjëf"
+    },
+    {
+      "id": "sal_10",
+      "wo": "Ñoo ko bokk"
+    },
+    {
+      "id": "sal_11",
+      "wo": "Ba beneen yoon"
+    },
+    {
+      "id": "pre_01",
+      "wo": "Noo tudd?"
+    },
+    {
+      "id": "pre_02",
+      "wo": "Sama tur Awa"
+    },
+    {
+      "id": "pre_03",
+      "wo": "Fan nga dëkk?"
+    },
+    {
+      "id": "pre_04",
+      "wo": "Maa ngi dëkk Pari"
+    },
+    {
+      "id": "pre_05",
+      "wo": "Fan nga joge?"
+    },
+    {
+      "id": "pre_06",
+      "wo": "Senegaal laa joge"
+    },
+    {
+      "id": "pre_07",
+      "wo": "Ñaata at nga am?"
+    },
+    {
+      "id": "pre_08",
+      "wo": "Dama bëgg jàng wolof"
+    },
+    {
+      "id": "pre_09",
+      "wo": "Dégg naa wolof tuuti"
+    },
+    {
+      "id": "pre_10",
+      "wo": "Waxal ndànk"
+    },
+    {
+      "id": "fam_01",
+      "wo": "Yaay"
+    },
+    {
+      "id": "fam_02",
+      "wo": "Baay"
+    },
+    {
+      "id": "fam_03",
+      "wo": "Maam"
+    },
+    {
+      "id": "fam_04",
+      "wo": "Mag"
+    },
+    {
+      "id": "fam_05",
+      "wo": "Rakk"
+    },
+    {
+      "id": "fam_06",
+      "wo": "Doom"
+    },
+    {
+      "id": "fam_07",
+      "wo": "Mbokk"
+    },
+    {
+      "id": "fam_08",
+      "wo": "Xarit"
+    },
+    {
+      "id": "fam_09",
+      "wo": "Sama yaay la"
+    },
+    {
+      "id": "fam_10",
+      "wo": "Maam, naka nga def?"
+    },
+    {
+      "id": "fam_11",
+      "wo": "Nopp naa la"
+    },
+    {
+      "id": "tab_01",
+      "wo": "Kaay lekk!"
+    },
+    {
+      "id": "tab_02",
+      "wo": "Dama xiif"
+    },
+    {
+      "id": "tab_03",
+      "wo": "Dama mar"
+    },
+    {
+      "id": "tab_04",
+      "wo": "Jox ma ndox"
+    },
+    {
+      "id": "tab_05",
+      "wo": "Neex na!"
+    },
+    {
+      "id": "tab_06",
+      "wo": "Suur naa"
+    },
+    {
+      "id": "tab_07",
+      "wo": "Ceebu jën"
+    },
+    {
+      "id": "tab_08",
+      "wo": "Mburu"
+    },
+    {
+      "id": "tab_09",
+      "wo": "Yàpp"
+    },
+    {
+      "id": "tab_10",
+      "wo": "Ndox"
+    },
+    {
+      "id": "mar_01",
+      "wo": "Ñaata la?"
+    },
+    {
+      "id": "mar_02",
+      "wo": "Dafa seer"
+    },
+    {
+      "id": "mar_03",
+      "wo": "Wàññi ko tuuti"
+    },
+    {
+      "id": "mar_04",
+      "wo": "Am nga mburu?"
+    },
+    {
+      "id": "mar_05",
+      "wo": "Dama bëgg lii"
+    },
+    {
+      "id": "mar_06",
+      "wo": "Bëgguma ko"
+    },
+    {
+      "id": "mar_07",
+      "wo": "Waaw"
+    },
+    {
+      "id": "mar_08",
+      "wo": "Déedéet"
+    },
+    {
+      "id": "mar_09",
+      "wo": "Baax na"
+    },
+    {
+      "id": "mar_10",
+      "wo": "Xaalis"
+    },
+    {
+      "id": "uti_01",
+      "wo": "Baal ma"
+    },
+    {
+      "id": "uti_02",
+      "wo": "Dégguma"
+    },
+    {
+      "id": "uti_03",
+      "wo": "Waxaatal"
+    },
+    {
+      "id": "uti_04",
+      "wo": "Xamuma"
+    },
+    {
+      "id": "uti_05",
+      "wo": "Lan la?"
+    },
+    {
+      "id": "uti_06",
+      "wo": "Fan la kër gi?"
+    },
+    {
+      "id": "uti_07",
+      "wo": "Ndànk-ndànk"
+    },
+    {
+      "id": "uti_08",
+      "wo": "Yendul ak jàmm"
+    },
+    {
+      "id": "uti_09",
+      "wo": "Fanaanal ak jàmm"
+    },
+    {
+      "id": "uti_10",
+      "wo": "Dinaa dem"
+    },
+    {
+      "id": "chi_01",
+      "wo": "Benn"
+    },
+    {
+      "id": "chi_02",
+      "wo": "Ñaar"
+    },
+    {
+      "id": "chi_03",
+      "wo": "Ñett"
+    },
+    {
+      "id": "chi_04",
+      "wo": "Ñeent"
+    },
+    {
+      "id": "chi_05",
+      "wo": "Juróom"
+    },
+    {
+      "id": "chi_06",
+      "wo": "Juróom benn"
+    },
+    {
+      "id": "chi_07",
+      "wo": "Juróom ñaar"
+    },
+    {
+      "id": "chi_08",
+      "wo": "Fukk"
+    },
+    {
+      "id": "chi_09",
+      "wo": "Ñaar fukk"
+    },
+    {
+      "id": "chi_10",
+      "wo": "Téeméer"
+    },
+    {
+      "id": "fet_01",
+      "wo": "Tabaski"
+    },
+    {
+      "id": "fet_02",
+      "wo": "Korite"
+    },
+    {
+      "id": "fet_03",
+      "wo": "Dewenati!"
+    },
+    {
+      "id": "fet_04",
+      "wo": "Baal ma àq"
+    },
+    {
+      "id": "fet_05",
+      "wo": "Baal naa la"
+    },
+    {
+      "id": "fet_06",
+      "wo": "Ndokklé!"
+    },
+    {
+      "id": "fet_07",
+      "wo": "Teranga"
+    },
+    {
+      "id": "fet_08",
+      "wo": "Yàlla na la Yàlla may wér-gi-yaram"
+    },
+    {
+      "id": "dic_ker",
+      "wo": "Kër"
+    },
+    {
+      "id": "dic_xale",
+      "wo": "Xale"
+    },
+    {
+      "id": "dic_xaleyi",
+      "wo": "Xale yi"
+    },
+    {
+      "id": "dic_jigeen",
+      "wo": "Jigéen"
+    },
+    {
+      "id": "dic_goor",
+      "wo": "Góor"
+    },
+    {
+      "id": "dic_nit",
+      "wo": "Nit"
+    },
+    {
+      "id": "dic_jabar",
+      "wo": "Jabar"
+    },
+    {
+      "id": "dic_jekker",
+      "wo": "Jëkkër"
+    },
+    {
+      "id": "dic_lekk",
+      "wo": "Lekk"
+    },
+    {
+      "id": "dic_naan",
+      "wo": "Naan"
+    },
+    {
+      "id": "dic_dem",
+      "wo": "Dem"
+    },
+    {
+      "id": "dic_nyew",
+      "wo": "Ñëw"
+    },
+    {
+      "id": "dic_nelaw",
+      "wo": "Nelaw"
+    },
+    {
+      "id": "dic_jang",
+      "wo": "Jàng"
+    },
+    {
+      "id": "dic_liggeey",
+      "wo": "Liggéey"
+    },
+    {
+      "id": "dic_wax",
+      "wo": "Wax"
+    },
+    {
+      "id": "dic_degg",
+      "wo": "Dégg"
+    },
+    {
+      "id": "dic_gis",
+      "wo": "Gis"
+    },
+    {
+      "id": "dic_xam",
+      "wo": "Xam"
+    },
+    {
+      "id": "dic_begg",
+      "wo": "Bëgg"
+    },
+    {
+      "id": "dic_am",
+      "wo": "Am"
+    },
+    {
+      "id": "dic_jend",
+      "wo": "Jënd"
+    },
+    {
+      "id": "dic_jaay",
+      "wo": "Jaay"
+    },
+    {
+      "id": "dic_tey",
+      "wo": "Tey"
+    },
+    {
+      "id": "dic_suba",
+      "wo": "Suba"
+    },
+    {
+      "id": "dic_demb",
+      "wo": "Démb"
+    },
+    {
+      "id": "dic_leegi",
+      "wo": "Léegi"
+    },
+    {
+      "id": "dic_guddi",
+      "wo": "Guddi"
+    },
+    {
+      "id": "dic_bes",
+      "wo": "Bés"
+    },
+    {
+      "id": "dic_lekkool",
+      "wo": "Lekkool"
+    },
+    {
+      "id": "dic_teere",
+      "wo": "Téere"
+    },
+    {
+      "id": "dic_reew",
+      "wo": "Réew"
+    },
+    {
+      "id": "dic_dekk",
+      "wo": "Dëkk"
+    },
+    {
+      "id": "dic_yoon",
+      "wo": "Yoon"
+    },
+    {
+      "id": "dic_ceeb",
+      "wo": "Ceeb"
+    },
+    {
+      "id": "dic_jen",
+      "wo": "Jën"
+    },
+    {
+      "id": "dic_baax",
+      "wo": "Baax"
+    },
+    {
+      "id": "dic_rafet",
+      "wo": "Rafet"
+    },
+    {
+      "id": "dic_tang",
+      "wo": "Tàng"
+    },
+    {
+      "id": "dic_sedd",
+      "wo": "Sedd"
+    },
+    {
+      "id": "dic_lool",
+      "wo": "Lool"
+    },
+    {
+      "id": "dic_tuuti",
+      "wo": "Tuuti"
+    },
+    {
+      "id": "dic_yalla",
+      "wo": "Yàlla"
+    },
+    {
+      "id": "dic_jamm",
+      "wo": "Jàmm"
+    },
+    {
+      "id": "dic_sopp",
+      "wo": "Sopp"
+    },
+    {
+      "id": "dic_feebar",
+      "wo": "Feebar"
+    },
+    {
+      "id": "dic_garab",
+      "wo": "Garab"
+    },
+    {
+      "id": "dic_oto",
+      "wo": "Oto"
+    },
+    {
+      "id": "dic_ndaw",
+      "wo": "Ndaw"
+    },
+    {
+      "id": "dic_mag",
+      "wo": "Mag"
+    }
+  ]
+}

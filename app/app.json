@@ -4,16 +4,16 @@
     "slug": "xale-yi",
     "scheme": "xaleyi",
     "description": "Apprends le wolof dans ta langue : leçons, vraies voix et traducteur.",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "backgroundColor": "#FBF5EC",
-    "primaryColor": "#1D2440",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E0D0B",
+    "primaryColor": "#D8B46A",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1D2440"
+      "backgroundColor": "#0E0D0B"
     },
     "ios": {
       "bundleIdentifier": "africa.shaf.xaleyi",
@@ -26,7 +26,7 @@
       "package": "africa.shaf.xaleyi",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#1D2440",
+        "backgroundColor": "#0E0D0B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -37,8 +37,8 @@
       "favicon": "./assets/favicon.png",
       "name": "Xale Yi – Apprendre le wolof",
       "shortName": "Xale Yi",
-      "themeColor": "#1D2440",
-      "backgroundColor": "#FBF5EC",
+      "themeColor": "#0E0D0B",
+      "backgroundColor": "#0E0D0B",
       "lang": "fr"
     },
     "plugins": ["expo-audio", "expo-font"]

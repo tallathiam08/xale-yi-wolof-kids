@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 A = ROOT / "assets"
 FONT = ROOT / "node_modules/@expo-google-fonts/fraunces/700Bold/Fraunces_700Bold.ttf"
 
-NIGHT = (29, 36, 64)
-SAFFRON = (232, 163, 61)
-TERRA = (217, 101, 59)
-SAND = (251, 245, 236)
+NIGHT = (14, 13, 11)
+SAFFRON = (216, 180, 106)
+TERRA = (138, 106, 52)
+SAND = (14, 13, 11)
 
 
 def wax(img, x0, y0, width, h):
@@ -31,7 +31,7 @@ def wax(img, x0, y0, width, h):
     img.paste(band, (x0, y0), m)
 
 
-def mark(size, bg=True, color=SAND, band=True):
+def mark(size, bg=True, color=SAFFRON, band=True):
     """Le logo : « Xy » en grand + bande wax."""
     img = Image.new("RGBA", (size, size), NIGHT + (255,) if bg else (0, 0, 0, 0))
     d = ImageDraw.Draw(img)

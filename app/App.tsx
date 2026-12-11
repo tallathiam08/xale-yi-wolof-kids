@@ -1,9 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces/600SemiBold';
 import { Fraunces_700Bold } from '@expo-google-fonts/fraunces/700Bold';
-import { Nunito_500Medium } from '@expo-google-fonts/nunito/500Medium';
-import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
-import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
+import { Manrope_500Medium } from '@expo-google-fonts/manrope/500Medium';
+import { Manrope_700Bold } from '@expo-google-fonts/manrope/700Bold';
+import { Manrope_800ExtraBold } from '@expo-google-fonts/manrope/800ExtraBold';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React, { useState } from 'react';
@@ -17,7 +17,7 @@ import Premium from './src/screens/Premium';
 import Translate from './src/screens/Translate';
 import Welcome from './src/screens/Welcome';
 import { StoreProvider, useStore } from './src/store';
-import { C, F, R, shadow } from './src/theme';
+import { C, F, glow, R } from './src/theme';
 import { useToast } from './src/ui';
 
 type Tab = 'learn' | 'translate' | 'fav' | 'me';
@@ -40,8 +40,8 @@ function Shell() {
 
   if (!ready) {
     return (
-      <View style={[styles.fill, { alignItems: 'center', justifyContent: 'center', backgroundColor: C.night }]}>
-        <ActivityIndicator color={C.saffron} />
+      <View style={[styles.fill, { alignItems: 'center', justifyContent: 'center', backgroundColor: C.bg }]}>
+        <ActivityIndicator color={C.gold} />
       </View>
     );
   }
@@ -64,7 +64,7 @@ function Shell() {
       {tab === 'fav' && <Favorites onNoVoice={noVoice} />}
       {tab === 'me' && <Me openPremium={() => setPremium(true)} />}
 
-      <View style={[styles.tabbar, shadow, { bottom: Math.max(ins.bottom, 12) }]}>
+      <View style={[styles.tabbar, glow, { bottom: Math.max(ins.bottom, 12) }]}>
         {TABS.map((t) => {
           const on = tab === t.key;
           return (
@@ -75,7 +75,7 @@ function Shell() {
               accessibilityLabel={label[t.key]}
               style={[styles.tab, on && styles.tabOn]}
             >
-              <Ionicons name={on ? t.iconOn : t.icon} size={22} color={on ? '#fff' : C.inkSoft} />
+              <Ionicons name={on ? t.iconOn : t.icon} size={21} color={on ? C.onGold : C.inkSoft} />
               {on && <Text style={styles.tabLabel}>{label[t.key]}</Text>}
             </Pressable>
           );
@@ -90,9 +90,9 @@ export default function App() {
   const [loaded] = useFonts({
     Fraunces_600SemiBold,
     Fraunces_700Bold,
-    Nunito_500Medium,
-    Nunito_700Bold,
-    Nunito_800ExtraBold,
+    Manrope_500Medium,
+    Manrope_700Bold,
+    Manrope_800ExtraBold,
     ...Ionicons.font,
   });
 
@@ -101,10 +101,10 @@ export default function App() {
       <StoreProvider>
         <View style={styles.page}>
           <View style={styles.phone}>
-            {loaded ? <Shell /> : <View style={[styles.fill, { backgroundColor: C.night }]} />}
+            {loaded ? <Shell /> : <View style={[styles.fill, { backgroundColor: C.bg }]} />}
           </View>
         </View>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
       </StoreProvider>
     </SafeAreaProvider>
   );
@@ -113,21 +113,32 @@ export default function App() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   // Sur ordinateur, l'appli s'affiche au centre, à la largeur d'un téléphone.
-  page: { flex: 1, backgroundColor: Platform.OS === 'web' ? '#EFE5D5' : C.bg, alignItems: 'center' },
-  phone: { flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, backgroundColor: C.bg, overflow: 'hidden' },
+  page: { flex: 1, backgroundColor: Platform.OS === 'web' ? C.page : C.bg, alignItems: 'center' },
+  phone: {
+    flex: 1,
+    width: '100%',
+    maxWidth: Platform.OS === 'web' ? 480 : undefined,
+    backgroundColor: C.bg,
+    overflow: 'hidden',
+    borderLeftWidth: Platform.OS === 'web' ? 1 : 0,
+    borderRightWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: C.line,
+  },
   tabbar: {
     position: 'absolute',
     left: 20,
     right: 20,
     height: 64,
     borderRadius: R.pill,
-    backgroundColor: '#fff',
+    backgroundColor: C.raised,
+    borderWidth: 1,
+    borderColor: C.line,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
     paddingHorizontal: 8,
   },
   tab: { height: 48, minWidth: 48, borderRadius: R.pill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
-  tabOn: { backgroundColor: C.ink },
-  tabLabel: { color: '#fff', fontFamily: F.bodyBlack, fontSize: 14, marginLeft: 8 },
+  tabOn: { backgroundColor: C.gold },
+  tabLabel: { color: C.onGold, fontFamily: F.bodyBlack, fontSize: 13, marginLeft: 8 },
 });

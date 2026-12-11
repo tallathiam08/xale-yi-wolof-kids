@@ -1,77 +1,94 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Lang } from '../content/types';
-import { LANGS, STRINGS } from '../i18n';
+import { dirStyle, loc, LOCALES } from '../content';
 import { useStore } from '../store';
 import { C, F, R } from '../theme';
-import { Button, WaxBand } from '../ui';
+import { Button, Diamond, Ornament } from '../ui';
 
 export default function Welcome() {
   const { setLang } = useStore();
-  const [pick, setPick] = useState<Lang>('fr');
-  const s = STRINGS[pick];
+  const [pick, setPick] = useState('fr');
+  const L = loc(pick);
   const ins = useSafeAreaInsets();
 
   return (
-    <View style={{ flex: 1, backgroundColor: C.night }}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
-        <View style={[styles.hero, { paddingTop: ins.top + 40 }]}>
-          <Text style={styles.logoSmall}>XALE YI</Text>
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
+        <View style={[styles.hero, { paddingTop: ins.top + 44 }]}>
+          <Text style={styles.brand}>XALE YI</Text>
           <Text style={styles.big}>Dalal ak jàmm</Text>
-          <Text style={styles.bigSub}>{s.welcomeTitle}</Text>
-          <Text style={styles.lead}>{s.welcomeText}</Text>
+          <Diamond />
+          <Text style={[styles.bigSub, dirStyle(pick)]}>{L.ui.welcomeTitle}</Text>
+          <Text style={[styles.lead, dirStyle(pick)]}>{L.ui.welcomeText}</Text>
         </View>
-        <WaxBand height={20} />
-        <View style={[styles.sheet, { paddingBottom: ins.bottom + 24 }]}>
-          <Text style={styles.q}>{s.chooseLang}</Text>
-          {LANGS.map((l) => {
-            const on = l.code === pick;
-            return (
-              <Pressable
-                key={l.code}
-                onPress={() => setPick(l.code)}
-                style={[styles.lang, on && { borderColor: C.ink, backgroundColor: '#fff' }]}
-              >
-                <Text style={{ fontSize: 28 }}>{l.flag}</Text>
-                <View style={{ flex: 1, marginLeft: 14 }}>
-                  <Text style={styles.langName}>{l.name}</Text>
-                  <Text style={styles.langHello}>{l.hello}</Text>
-                </View>
-                <Ionicons
-                  name={on ? 'checkmark-circle' : 'ellipse-outline'}
-                  size={26}
-                  color={on ? C.baobab : C.line}
-                />
-              </Pressable>
-            );
-          })}
-          <Button label={s.start} icon="arrow-forward" onPress={() => setLang(pick)} style={{ marginTop: 12 }} />
+        <Ornament />
+        <View style={styles.sheet}>
+          <Text style={[styles.q, dirStyle(pick)]}>{L.ui.chooseLang}</Text>
+          <View style={styles.grid}>
+            {LOCALES.map((l) => {
+              const on = l.code === pick;
+              return (
+                <Pressable
+                  key={l.code}
+                  onPress={() => setPick(l.code)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={l.name}
+                  style={({ pressed }) => [styles.lang, on && styles.langOn, pressed && { opacity: 0.8 }]}
+                >
+                  <Text style={{ fontSize: 22 }}>{l.flag}</Text>
+                  <Text style={[styles.langName, on && { color: C.gold }]} numberOfLines={1}>
+                    {l.name}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <Text style={[styles.hello, dirStyle(pick)]}>« {L.hello} »</Text>
         </View>
       </ScrollView>
+      <View style={[styles.footer, { paddingBottom: ins.bottom + 16 }]}>
+        <Button label={L.ui.start} icon="arrow-forward" onPress={() => setLang(pick)} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: { paddingHorizontal: 28, paddingBottom: 36 },
-  logoSmall: { color: C.saffron, fontFamily: F.bodyBlack, letterSpacing: 4, fontSize: 13, marginBottom: 18 },
-  big: { color: '#fff', fontFamily: F.display, fontSize: 44, lineHeight: 50 },
-  bigSub: { color: C.saffron, fontFamily: F.displaySemi, fontSize: 24, marginTop: 6 },
-  lead: { color: '#C9CCE0', fontFamily: F.body, fontSize: 17, lineHeight: 25, marginTop: 14, maxWidth: 420 },
-  sheet: { flex: 1, backgroundColor: C.bg, padding: 24 },
-  q: { fontFamily: F.displaySemi, fontSize: 21, color: C.ink, marginBottom: 16 },
+  hero: { paddingHorizontal: 28, paddingBottom: 34, alignItems: 'center', gap: 14 },
+  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 6, fontSize: 12 },
+  big: { color: C.ink, fontFamily: F.display, fontSize: 46, lineHeight: 52, textAlign: 'center' },
+  bigSub: { color: C.gold, fontFamily: F.display, fontSize: 22, textAlign: 'center' },
+  lead: { color: C.inkSoft, fontFamily: F.body, fontSize: 16, lineHeight: 24, textAlign: 'center', maxWidth: 360 },
+  sheet: { padding: 22 },
+  q: { fontFamily: F.display, fontSize: 20, color: C.ink, marginBottom: 16, textAlign: 'center' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   lang: {
+    width: '48%',
+    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    gap: 10,
+    paddingVertical: 13,
+    paddingHorizontal: 14,
     borderRadius: R.md,
-    borderWidth: 2,
-    borderColor: 'transparent',
-    backgroundColor: '#F4ECDF',
-    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: C.line,
+    backgroundColor: C.card,
   },
-  langName: { fontFamily: F.bodyBlack, fontSize: 17, color: C.ink },
-  langHello: { fontFamily: F.body, fontSize: 14, color: C.inkSoft, marginTop: 2 },
+  langOn: { borderColor: C.gold, backgroundColor: C.goldSoft },
+  langName: { flex: 1, fontFamily: F.bodyBold, fontSize: 15, color: C.ink },
+  hello: { fontFamily: F.body, fontSize: 15, color: C.inkSoft, textAlign: 'center', marginTop: 18, fontStyle: 'italic' },
+  footer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 22,
+    paddingTop: 14,
+    backgroundColor: 'rgba(14,13,11,0.92)',
+    borderTopWidth: 1,
+    borderTopColor: C.line,
+  },
 });

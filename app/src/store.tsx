@@ -1,7 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Lang } from './content/types';
-import { STRINGS, Strings } from './i18n';
+import { Lang, loc, Strings } from './content';
 
 type Saved = {
   lang: Lang | null;
@@ -82,7 +81,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     () => ({
       ...data,
       ready,
-      s: STRINGS[data.lang ?? 'fr'],
+      s: loc(data.lang).ui,
       setLang,
       toggleFav,
       isFav: (id) => data.favorites.includes(id),

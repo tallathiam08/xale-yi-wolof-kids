@@ -2,11 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LESSONS } from '../content/lessons';
-import { Phrase } from '../content/types';
+import { dirStyle, LESSONS, meaning, note, Phrase } from '../content';
 import { useStore } from '../store';
-import { C, F, R, shadow } from '../theme';
-import { Button, Speaker, Stars } from '../ui';
+import { alpha, C, F, R } from '../theme';
+import { Button, Diamond, Speaker, Stars } from '../ui';
 
 function shuffle<T>(a: T[]): T[] {
   const b = [...a];
@@ -22,7 +21,6 @@ type Q = { phrase: Phrase; options: Phrase[] };
 export default function LessonScreen({ id, close, onNoVoice }: { id: string; close: () => void; onNoVoice: () => void }) {
   const lesson = LESSONS.find((l) => l.id === id)!;
   const { s, lang, isFav, toggleFav, finishLesson } = useStore();
-  const l = lang ?? 'fr';
   const ins = useSafeAreaInsets();
 
   const [phase, setPhase] = useState<'learn' | 'quiz' | 'finish'>('learn');
@@ -62,7 +60,8 @@ export default function LessonScreen({ id, close, onNoVoice }: { id: string; clo
     return (
       <View style={[styles.screen, { paddingTop: ins.top }]}>
         <View style={styles.finish}>
-          <Text style={{ fontSize: 72 }}>🎉</Text>
+          <Text style={{ fontSize: 64 }}>✨</Text>
+          <Diamond />
           <Text style={styles.finishTitle}>{s.finishTitle}</Text>
           <Stars n={stars} size={34} />
           <Text style={styles.finishText}>{s.finishText}</Text>
@@ -102,8 +101,8 @@ export default function LessonScreen({ id, close, onNoVoice }: { id: string; clo
           {q.options.map((o) => {
             const good = o.id === q.phrase.id;
             const mine = picked === o.id;
-            const bg = !answered ? '#fff' : good ? C.baobabSoft : mine ? C.dangerSoft : '#fff';
-            const border = !answered ? C.line : good ? C.baobab : mine ? C.danger : C.line;
+            const bg = !answered ? C.card : good ? C.goodSoft : mine ? C.dangerSoft : C.card;
+            const border = !answered ? C.line : good ? C.good : mine ? C.danger : C.line;
             return (
               <Pressable
                 key={o.id}
@@ -117,15 +116,15 @@ export default function LessonScreen({ id, close, onNoVoice }: { id: string; clo
                   { backgroundColor: bg, borderColor: border, transform: [{ scale: pressed ? 0.98 : 1 }] },
                 ]}
               >
-                <Text style={styles.optionText}>{o.t[l]}</Text>
-                {answered && good && <Ionicons name="checkmark-circle" size={24} color={C.baobab} />}
+                <Text style={[styles.optionText, dirStyle(lang)]}>{meaning(lang, o.id)}</Text>
+                {answered && good && <Ionicons name="checkmark-circle" size={24} color={C.good} />}
                 {answered && mine && !good && <Ionicons name="close-circle" size={24} color={C.danger} />}
               </Pressable>
             );
           })}
           {answered && (
-            <Text style={[styles.feedback, { color: picked === q.phrase.id ? C.baobab : C.danger }]}>
-              {picked === q.phrase.id ? s.right : `${s.wrong} ${q.phrase.t[l]}`}
+            <Text style={[styles.feedback, { color: picked === q.phrase.id ? C.good : C.danger }]}>
+              {picked === q.phrase.id ? s.right : `${s.wrong} ${meaning(lang, q.phrase.id)}`}
             </Text>
           )}
         </ScrollView>
@@ -150,22 +149,24 @@ export default function LessonScreen({ id, close, onNoVoice }: { id: string; clo
         <Text style={styles.counter}>
           {i + 1} / {lesson.phrases.length}
         </Text>
-        <View style={[styles.card, shadow]}>
+        <View style={[styles.card, { borderColor: alpha(lesson.color, 0.4) }]}>
           <View style={[styles.cardTop, { backgroundColor: lesson.color }]} />
           <Pressable onPress={() => toggleFav(ph.id)} hitSlop={12} style={styles.heart}>
-            <Ionicons name={fav ? 'heart' : 'heart-outline'} size={26} color={fav ? C.terracotta : C.inkSoft} />
+            <Ionicons name={fav ? 'heart' : 'heart-outline'} size={26} color={fav ? C.gold : C.faint} />
           </Pressable>
           <Text style={styles.wo}>{ph.wo}</Text>
           <View style={{ alignItems: 'center', marginTop: 20 }}>
-            <Speaker id={ph.id} size={64} withSlow onNoVoice={onNoVoice} />
+            <Speaker id={ph.id} size={64} withSlow filled onNoVoice={onNoVoice} />
           </View>
-          <View style={styles.divider} />
-          <Text style={styles.label}>{s.meaning}</Text>
-          <Text style={styles.meaning}>{ph.t[l]}</Text>
-          {ph.note && (
+          <View style={{ marginVertical: 24 }}>
+            <Diamond />
+          </View>
+          <Text style={[styles.label, dirStyle(lang)]}>{s.meaning}</Text>
+          <Text style={[styles.meaning, dirStyle(lang)]}>{meaning(lang, ph.id)}</Text>
+          {note(lang, ph.id) && (
             <View style={styles.note}>
-              <Text style={styles.noteLabel}>💡 {s.note}</Text>
-              <Text style={styles.noteText}>{ph.note[l]}</Text>
+              <Text style={[styles.noteLabel, dirStyle(lang)]}>✦ {s.note}</Text>
+              <Text style={[styles.noteText, dirStyle(lang)]}>{note(lang, ph.id)}</Text>
             </View>
           )}
         </View>
@@ -183,46 +184,47 @@ export default function LessonScreen({ id, close, onNoVoice }: { id: string; clo
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingBottom: 10, gap: 14 },
-  close: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  barBg: { flex: 1, height: 12, borderRadius: 6, backgroundColor: C.line, overflow: 'hidden' },
-  bar: { height: 12, borderRadius: 6 },
-  headerEmoji: { fontSize: 24 },
-  counter: { fontFamily: F.bodyBold, color: C.inkSoft, textAlign: 'center', marginBottom: 12 },
-  card: { backgroundColor: '#fff', borderRadius: R.lg, padding: 26, paddingTop: 40, overflow: 'hidden' },
-  cardTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 8 },
-  heart: { position: 'absolute', top: 22, right: 20 },
-  wo: { fontFamily: F.display, fontSize: 38, lineHeight: 46, color: C.ink, textAlign: 'center', marginTop: 10 },
-  divider: { height: 1, backgroundColor: C.line, marginVertical: 22 },
-  label: { fontFamily: F.bodyBlack, fontSize: 12, letterSpacing: 1.5, color: C.inkSoft, textTransform: 'uppercase' },
-  meaning: { fontFamily: F.bodyBold, fontSize: 22, color: C.ink, marginTop: 6, lineHeight: 29 },
-  note: { backgroundColor: C.saffronSoft, borderRadius: R.sm, padding: 14, marginTop: 18 },
-  noteLabel: { fontFamily: F.bodyBlack, color: C.ink, fontSize: 14 },
+  close: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  barBg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: C.line, overflow: 'hidden' },
+  bar: { height: 4, borderRadius: 2 },
+  headerEmoji: { fontSize: 22 },
+  counter: { fontFamily: F.bodyBold, color: C.faint, textAlign: 'center', marginBottom: 14, letterSpacing: 2, fontSize: 12 },
+  card: { backgroundColor: C.card, borderRadius: R.lg, borderWidth: 1, padding: 26, paddingTop: 44, overflow: 'hidden' },
+  cardTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 3 },
+  heart: { position: 'absolute', top: 20, right: 20 },
+  wo: { fontFamily: F.display, fontSize: 40, lineHeight: 48, color: C.ink, textAlign: 'center', marginTop: 6 },
+  label: { fontFamily: F.bodyBlack, fontSize: 11, letterSpacing: 2, color: C.gold, textTransform: 'uppercase', textAlign: 'center' },
+  meaning: { fontFamily: F.bodyBold, fontSize: 21, color: C.ink, marginTop: 8, lineHeight: 29, textAlign: 'center' },
+  note: { backgroundColor: C.goldSoft, borderRadius: R.sm, padding: 14, marginTop: 20 },
+  noteLabel: { fontFamily: F.bodyBlack, color: C.gold, fontSize: 13 },
   noteText: { fontFamily: F.body, color: C.ink, fontSize: 15, marginTop: 4, lineHeight: 21 },
-  kicker: { fontFamily: F.bodyBlack, fontSize: 12, letterSpacing: 2, color: C.terracotta, textTransform: 'uppercase' },
-  quizQ: { fontFamily: F.displaySemi, fontSize: 22, color: C.ink, marginTop: 8 },
+  kicker: { fontFamily: F.bodyBlack, fontSize: 11, letterSpacing: 2.5, color: C.gold, textTransform: 'uppercase' },
+  quizQ: { fontFamily: F.display, fontSize: 22, color: C.ink, marginTop: 8 },
   quizWord: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: C.night,
+    backgroundColor: C.raised,
+    borderWidth: 1,
+    borderColor: alpha(C.gold, 0.35),
     borderRadius: R.lg,
     padding: 22,
     marginVertical: 20,
   },
-  quizWo: { fontFamily: F.display, fontSize: 28, color: '#fff', flex: 1, marginRight: 12 },
+  quizWo: { fontFamily: F.display, fontSize: 28, color: C.ink, flex: 1, marginRight: 12 },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth: 2,
+    borderWidth: 1,
     borderRadius: R.md,
     padding: 18,
     marginBottom: 10,
   },
-  optionText: { fontFamily: F.bodyBold, fontSize: 17, color: C.ink, flex: 1, marginRight: 8 },
+  optionText: { fontFamily: F.bodyBold, fontSize: 16, color: C.ink, flex: 1, marginRight: 8 },
   feedback: { fontFamily: F.bodyBlack, fontSize: 16, marginTop: 8, textAlign: 'center' },
-  finish: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 14 },
+  finish: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 16 },
   finishTitle: { fontFamily: F.display, fontSize: 34, color: C.ink, textAlign: 'center' },
-  finishText: { fontFamily: F.body, fontSize: 18, color: C.inkSoft, textAlign: 'center' },
-  finishScore: { fontFamily: F.bodyBlack, fontSize: 22, color: C.baobab },
+  finishText: { fontFamily: F.body, fontSize: 17, color: C.inkSoft, textAlign: 'center' },
+  finishScore: { fontFamily: F.display, fontSize: 26, color: C.gold },
 });

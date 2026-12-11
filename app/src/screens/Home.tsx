@@ -3,11 +3,10 @@ import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FREE_LESSONS, PREMIUM_LOCK } from '../config';
-import { LESSONS } from '../content/lessons';
-import { DICTIONARY } from '../content/words';
+import { DICTIONARY, dirStyle, lessonText, LESSONS, meaning } from '../content';
 import { useStore } from '../store';
-import { C, F, R, shadow } from '../theme';
-import { Speaker, Stars, WaxBand } from '../ui';
+import { alpha, C, F, glow, R } from '../theme';
+import { Ornament, Speaker, Stars } from '../ui';
 
 export default function Home({
   openLesson,
@@ -20,48 +19,40 @@ export default function Home({
 }) {
   const { s, lang, streak, done } = useStore();
   const ins = useSafeAreaInsets();
-  const l = lang ?? 'fr';
 
   // Mot du jour : change chaque jour
-  const word = useMemo(() => {
-    const day = Math.floor(Date.now() / 864e5);
-    return DICTIONARY[day % DICTIONARY.length];
-  }, []);
-
+  const word = useMemo(() => DICTIONARY[Math.floor(Date.now() / 864e5) % DICTIONARY.length], []);
   const learned = LESSONS.filter((x) => done[x.id]).reduce((n, x) => n + x.phrases.length, 0);
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
-      <View style={[styles.top, { paddingTop: ins.top + 18 }]}>
-        <Text style={styles.brand}>XALE YI</Text>
-        <Text style={styles.hello}>{s.hello}</Text>
-        <Text style={styles.sub}>{s.homeSub}</Text>
-        <View style={styles.stats}>
-          <View style={styles.chip}>
-            <Text style={styles.chipIcon}>🔥</Text>
-            <Text style={styles.chipText}>
-              <Text style={styles.chipNum}>{streak}</Text> {s.streak}
+      <View style={[styles.top, { paddingTop: ins.top + 20 }]}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Text style={styles.brand}>XALE YI</Text>
+          <View style={styles.stats}>
+            <Text style={styles.stat}>
+              🔥 <Text style={styles.statNum}>{streak}</Text>
             </Text>
-          </View>
-          <View style={styles.chip}>
-            <Text style={styles.chipIcon}>⭐</Text>
-            <Text style={styles.chipText}>
-              <Text style={styles.chipNum}>{learned}</Text> {s.learned}
+            <View style={styles.dot} />
+            <Text style={styles.stat}>
+              ✦ <Text style={styles.statNum}>{learned}</Text>
             </Text>
           </View>
         </View>
+        <Text style={styles.hello}>{s.hello}</Text>
+        <Text style={[styles.sub, dirStyle(lang)]}>{s.homeSub}</Text>
       </View>
 
       {/* Mot du jour */}
-      <View style={[styles.wotd, shadow]}>
-        <WaxBand height={12} />
-        <View style={{ padding: 20, flexDirection: 'row', alignItems: 'center' }}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.wotdLabel}>☀️  {s.wordOfDay}</Text>
-            <Text style={styles.wotdWo}>{word.wo}</Text>
-            <Text style={styles.wotdT}>{word.t[l]}</Text>
-          </View>
-          <Speaker id={word.id} size={58} dark onNoVoice={onNoVoice} />
+      <View style={[styles.wotd, glow]}>
+        <Text style={[styles.wotdLabel, dirStyle(lang)]}>{s.wordOfDay}</Text>
+        <Text style={styles.wotdWo}>{word.wo}</Text>
+        <Text style={[styles.wotdT, dirStyle(lang)]}>{meaning(lang, word.id)}</Text>
+        <View style={{ position: 'absolute', right: 20, bottom: 20 }}>
+          <Speaker id={word.id} size={54} filled onNoVoice={onNoVoice} />
+        </View>
+        <View style={{ marginTop: 18, marginHorizontal: -22, marginBottom: -22 }}>
+          <Ornament opacity={0.45} />
         </View>
       </View>
 
@@ -69,22 +60,25 @@ export default function Home({
         {LESSONS.map((lesson, i) => {
           const locked = PREMIUM_LOCK && i >= FREE_LESSONS;
           const stars = done[lesson.id] ?? 0;
+          const t = lessonText(lang, lesson.id);
           return (
             <Pressable
               key={lesson.id}
               onPress={() => (locked ? openPremium() : openLesson(lesson.id))}
-              style={({ pressed }) => [styles.card, shadow, { transform: [{ scale: pressed ? 0.985 : 1 }] }]}
+              accessibilityRole="button"
+              accessibilityLabel={t.title}
+              style={({ pressed }) => [styles.card, { transform: [{ scale: pressed ? 0.985 : 1 }] }]}
             >
-              <View style={[styles.emojiBox, { backgroundColor: lesson.color + '22' }]}>
-                <Text style={{ fontSize: 30 }}>{lesson.emoji}</Text>
+              <View style={[styles.num, { borderColor: alpha(lesson.color, 0.5) }]}>
+                <Text style={{ fontSize: 26 }}>{lesson.emoji}</Text>
               </View>
-              <View style={{ flex: 1, marginLeft: 14 }}>
-                <Text style={styles.num}>
+              <View style={{ flex: 1, marginHorizontal: 14 }}>
+                <Text style={[styles.meta, { color: lesson.color }]}>
                   {String(i + 1).padStart(2, '0')} · {lesson.phrases.length} {s.phrases}
                 </Text>
-                <Text style={styles.title}>{lesson.title[l]}</Text>
-                <Text style={styles.cardSub} numberOfLines={2}>
-                  {lesson.subtitle[l]}
+                <Text style={[styles.title, dirStyle(lang)]}>{t.title}</Text>
+                <Text style={[styles.cardSub, dirStyle(lang)]} numberOfLines={2}>
+                  {t.subtitle}
                 </Text>
                 {stars > 0 && (
                   <View style={{ marginTop: 6 }}>
@@ -93,11 +87,9 @@ export default function Home({
                 )}
               </View>
               {locked ? (
-                <View style={styles.lock}>
-                  <Ionicons name="lock-closed" size={14} color={C.ink} />
-                </View>
+                <Ionicons name="lock-closed" size={16} color={C.gold} />
               ) : (
-                <Ionicons name="chevron-forward" size={22} color={lesson.color} />
+                <Ionicons name="chevron-forward" size={20} color={C.faint} />
               )}
             </Pressable>
           );
@@ -108,46 +100,47 @@ export default function Home({
 }
 
 const styles = StyleSheet.create({
-  top: { paddingHorizontal: 24, paddingBottom: 8 },
-  brand: { color: C.terracotta, fontFamily: F.bodyBlack, letterSpacing: 4, fontSize: 12 },
-  hello: { fontFamily: F.display, fontSize: 34, color: C.ink, marginTop: 8 },
-  sub: { fontFamily: F.body, fontSize: 17, color: C.inkSoft, marginTop: 4 },
-  stats: { flexDirection: 'row', gap: 10, marginTop: 16, flexWrap: 'wrap' },
-  chip: {
+  top: { paddingHorizontal: 24, paddingBottom: 6 },
+  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 6, fontSize: 12 },
+  stats: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: R.pill,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    gap: 10,
     borderWidth: 1,
     borderColor: C.line,
+    borderRadius: R.pill,
+    paddingVertical: 6,
+    paddingHorizontal: 14,
   },
-  chipIcon: { fontSize: 15, marginRight: 6 },
-  chipText: { fontFamily: F.body, color: C.inkSoft, fontSize: 14 },
-  chipNum: { fontFamily: F.bodyBlack, color: C.ink },
-  wotd: { margin: 20, borderRadius: R.lg, backgroundColor: C.night, overflow: 'hidden' },
-  wotdLabel: { color: C.saffron, fontFamily: F.bodyBlack, fontSize: 12, letterSpacing: 2 },
-  wotdWo: { color: '#fff', fontFamily: F.display, fontSize: 32, marginTop: 6 },
-  wotdT: { color: '#C9CCE0', fontFamily: F.body, fontSize: 16, marginTop: 4 },
+  stat: { fontFamily: F.body, color: C.inkSoft, fontSize: 14 },
+  statNum: { fontFamily: F.bodyBlack, color: C.ink },
+  dot: { width: 3, height: 3, borderRadius: 2, backgroundColor: C.faint },
+  hello: { fontFamily: F.display, fontSize: 36, color: C.ink, marginTop: 22 },
+  sub: { fontFamily: F.body, fontSize: 16, color: C.inkSoft, marginTop: 4 },
+  wotd: {
+    margin: 20,
+    borderRadius: R.lg,
+    backgroundColor: C.raised,
+    borderWidth: 1,
+    borderColor: alpha(C.gold, 0.35),
+    padding: 22,
+    overflow: 'hidden',
+  },
+  wotdLabel: { color: C.gold, fontFamily: F.bodyBlack, fontSize: 11, letterSpacing: 2.5 },
+  wotdWo: { color: C.ink, fontFamily: F.display, fontSize: 34, marginTop: 10, marginRight: 70 },
+  wotdT: { color: C.inkSoft, fontFamily: F.body, fontSize: 16, marginTop: 4, marginRight: 70 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: C.card,
     borderRadius: R.lg,
-    padding: 16,
-    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: C.line,
+    padding: 14,
+    marginBottom: 12,
   },
-  emojiBox: { width: 64, height: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  num: { fontFamily: F.bodyBold, fontSize: 12, color: C.inkSoft, letterSpacing: 0.5 },
-  title: { fontFamily: F.display, fontSize: 21, color: C.ink, marginTop: 2 },
-  cardSub: { fontFamily: F.body, fontSize: 14, color: C.inkSoft, marginTop: 2 },
-  lock: {
-    backgroundColor: C.saffronSoft,
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  num: { width: 58, height: 58, borderRadius: 29, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  meta: { fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1 },
+  title: { fontFamily: F.display, fontSize: 20, color: C.ink, marginTop: 3 },
+  cardSub: { fontFamily: F.body, fontSize: 14, color: C.inkSoft, marginTop: 2, lineHeight: 19 },
 });
