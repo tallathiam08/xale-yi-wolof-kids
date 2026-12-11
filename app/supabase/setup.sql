@@ -9,6 +9,10 @@ create table if not exists public.user_state (
 
 alter table public.user_state enable row level security;
 
+-- Le projet n'ouvre pas les nouvelles tables à l'API automatiquement : on le fait ici
+grant select, insert, update on public.user_state to authenticated;
+revoke all on public.user_state from anon;
+
 drop policy if exists "lire sa progression" on public.user_state;
 create policy "lire sa progression" on public.user_state
   for select using (auth.uid() = user_id);

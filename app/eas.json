@@ -7,22 +7,40 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "environment": "development"
+      "environment": "development",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://asbxurqvkgpnkipzdrlw.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_GTVq9blo2EtnP67VnzrCyA_MgNB6ROV"
+      }
     },
     "preview": {
       "distribution": "internal",
       "environment": "preview",
-      "android": { "buildType": "apk" }
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://asbxurqvkgpnkipzdrlw.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_GTVq9blo2EtnP67VnzrCyA_MgNB6ROV"
+      }
     },
     "production": {
       "autoIncrement": true,
-      "environment": "production"
+      "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://asbxurqvkgpnkipzdrlw.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_GTVq9blo2EtnP67VnzrCyA_MgNB6ROV"
+      }
     }
   },
   "submit": {
     "production": {
-      "ios": { "appleTeamId": "KJ2GJ34BMU" },
-      "android": { "track": "internal" }
+      "ios": {
+        "appleTeamId": "KJ2GJ34BMU"
+      },
+      "android": {
+        "track": "internal"
+      }
     }
   }
 }
