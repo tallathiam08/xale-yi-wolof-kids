@@ -42,3 +42,6 @@ yarn-error.*
 
 # Clés (ne jamais publier)
 .env
+
+# Le dossier audio de l’appli doit être enregistré (le .gitignore principal ignore audio/)
+!audio/

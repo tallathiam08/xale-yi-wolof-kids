@@ -129,6 +129,7 @@ def write_index(phrases):
             lines.append(f"  {pid}: require('../../assets/audio/{f.name}'),")
             n += 1
     lines.append("};")
+    INDEX.parent.mkdir(parents=True, exist_ok=True)
     INDEX.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"📇 Index : {n} voix sur {len(phrases)} phrases")
 
