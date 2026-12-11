@@ -1,4 +1,4 @@
-"""Génère l'icône de l'appli Xale Yi (iPhone, Android, web) dans assets/.
+"""Génère l'icône de l'appli « Apprendre le wolof » (iPhone, Android, web) dans assets/.
 Usage : python3 tools/make_icons.py  (depuis le dossier app/)
 """
 from pathlib import Path
@@ -32,11 +32,11 @@ def wax(img, x0, y0, width, h):
 
 
 def mark(size, bg=True, color=SAFFRON, band=True):
-    """Le logo : « Xy » en grand + bande wax."""
+    """Le logo : « Wo » en grand + bande wax."""
     img = Image.new("RGBA", (size, size), NIGHT + (255,) if bg else (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(str(FONT), int(size * 0.46))
-    text = "Xy"
+    text = "Wo"
     bbox = d.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     x = (size - tw) / 2 - bbox[0]

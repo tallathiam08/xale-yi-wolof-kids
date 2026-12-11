@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APP_NAME } from '../config';
 import { DICTIONARY, dirStyle, lessonText, LESSONS, meaning } from '../content';
 import { useStore } from '../store';
 import { formatLeft, useSub } from '../subscription';
@@ -29,7 +30,7 @@ export default function Home({
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
       <View style={[styles.top, { paddingTop: ins.top + 20 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={styles.brand}>XALE YI</Text>
+          <Text style={styles.brand}>{APP_NAME.toUpperCase()}</Text>
           <View style={styles.stats}>
             <Text style={styles.stat}>
               🔥 <Text style={styles.statNum}>{streak}</Text>
@@ -106,7 +107,7 @@ export default function Home({
 
 const styles = StyleSheet.create({
   top: { paddingHorizontal: 24, paddingBottom: 6 },
-  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 6, fontSize: 12 },
+  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 3, fontSize: 12 },
   stats: {
     flexDirection: 'row',
     alignItems: 'center',

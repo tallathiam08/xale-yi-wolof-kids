@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APP_NAME } from '../config';
 import { dirStyle, loc, LOCALES } from '../content';
 import { useStore } from '../store';
 import { C, F, R } from '../theme';
@@ -16,7 +17,7 @@ export default function Welcome() {
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
         <View style={[styles.hero, { paddingTop: ins.top + 44 }]}>
-          <Text style={styles.brand}>XALE YI</Text>
+          <Text style={styles.brand}>{APP_NAME.toUpperCase()}</Text>
           <Text style={styles.big}>Dalal ak jàmm</Text>
           <Diamond />
           <Text style={[styles.bigSub, dirStyle(pick)]}>{L.ui.welcomeTitle}</Text>
@@ -57,7 +58,7 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   hero: { paddingHorizontal: 28, paddingBottom: 34, alignItems: 'center', gap: 14 },
-  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 6, fontSize: 12 },
+  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 3, fontSize: 12 },
   big: { color: C.ink, fontFamily: F.display, fontSize: 46, lineHeight: 52, textAlign: 'center' },
   bigSub: { color: C.gold, fontFamily: F.display, fontSize: 22, textAlign: 'center' },
   lead: { color: C.inkSoft, fontFamily: F.body, fontSize: 16, lineHeight: 24, textAlign: 'center', maxWidth: 360 },

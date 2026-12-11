@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APP_NAME } from '../config';
 import { useAuth } from '../auth';
 import { dirStyle, LOCALES } from '../content';
 import { useStore } from '../store';
@@ -109,7 +110,7 @@ export default function Me({ openPremium }: { openPremium: () => void }) {
         <Ionicons name="refresh" size={16} color={C.faint} />
         <Text style={styles.resetText}>{s.reset}</Text>
       </Pressable>
-      <Text style={styles.version}>Xale Yi · 1.2.0</Text>
+      <Text style={styles.version}>{APP_NAME} · 1.2.0</Text>
     </ScrollView>
   );
 }

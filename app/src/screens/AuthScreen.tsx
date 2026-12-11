@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APP_NAME } from '../config';
 import { useAuth } from '../auth';
 import { dirStyle } from '../content';
 import { useStore } from '../store';
@@ -53,7 +54,7 @@ export default function AuthScreen() {
         </Pressable>
 
         <View style={{ alignItems: 'center', gap: 12, marginTop: 8 }}>
-          <Text style={styles.brand}>XALE YI</Text>
+          <Text style={styles.brand}>{APP_NAME.toUpperCase()}</Text>
           <Text style={[styles.title, dirStyle(lang)]}>{mode === 'signup' ? s.authTitle : s.signIn}</Text>
           <Diamond />
           <View style={styles.trial}>
@@ -163,7 +164,7 @@ export default function AuthScreen() {
 const styles = StyleSheet.create({
   back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
   backText: { fontSize: 16 },
-  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 6, fontSize: 12 },
+  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 3, fontSize: 12 },
   title: { color: C.ink, fontFamily: F.display, fontSize: 34, textAlign: 'center' },
   trial: {
     flexDirection: 'row',

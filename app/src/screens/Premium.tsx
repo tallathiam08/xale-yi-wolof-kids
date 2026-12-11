@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APP_NAME } from '../config';
 import { useAuth } from '../auth';
 import { dirStyle, loc } from '../content';
 import { useStore } from '../store';
@@ -37,7 +38,7 @@ export default function Premium({ close }: { close?: () => void }) {
             <Ionicons name="close" size={22} color={C.ink} />
           </Pressable>
         ) : (
-          <Text style={styles.brand}>XALE YI</Text>
+          <Text style={styles.brand}>{APP_NAME.toUpperCase()}</Text>
         )}
         <View style={{ alignItems: 'flex-start', marginTop: 24 }}>
           <Diamond />
@@ -89,7 +90,7 @@ export default function Premium({ close }: { close?: () => void }) {
 
 const styles = StyleSheet.create({
   close: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
-  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 6, fontSize: 12, marginTop: 10 },
+  brand: { color: C.gold, fontFamily: F.bodyBlack, letterSpacing: 3, fontSize: 12, marginTop: 10 },
   title: { fontFamily: F.display, fontSize: 34, color: C.gold, marginTop: 14, lineHeight: 40 },
   text: { fontFamily: F.body, fontSize: 16, color: C.inkSoft, marginTop: 8, lineHeight: 24 },
   perk: { fontFamily: F.bodyBold, fontSize: 15, color: C.ink, flex: 1 },

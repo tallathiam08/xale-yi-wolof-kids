@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Xale Yi",
+    "name": "Apprendre le wolof",
     "slug": "xale-yi",
     "scheme": "xaleyi",
     "description": "Apprends le wolof dans ta langue : leçons, vraies voix et traducteur.",
@@ -40,8 +40,8 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "name": "Xale Yi – Apprendre le wolof",
-      "shortName": "Xale Yi",
+      "name": "Apprendre le wolof",
+      "shortName": "Wolof",
       "themeColor": "#0E0D0B",
       "backgroundColor": "#0E0D0B",
       "lang": "fr"

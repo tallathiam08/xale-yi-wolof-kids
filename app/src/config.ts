@@ -22,3 +22,6 @@ export const TRIAL_DAYS = 2;
 
 /** Prix affiché si le store ne répond pas (le vrai prix vient de l'App Store / Play Store) */
 export const PRICE_MONTH = '9,99 $';
+
+/** Nom de l'appli affiché à l'écran */
+export const APP_NAME = 'Apprendre le wolof';
